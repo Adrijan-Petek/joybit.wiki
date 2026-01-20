@@ -1,80 +1,30 @@
 # Joybit Wiki
 
-## Welcome to Joybit
+Joybit is a decentralized gaming platform on Base. This wiki is the canonical, “operator-ready” reference for how the app works, how the contracts are configured, and how to develop and deploy the stack.
 
-**Joybit** is a cutting-edge decentralized gaming platform built on the Base blockchain, featuring three distinct games unified by the JOYB token economy.
+![Joybit Promo](https://raw.githubusercontent.com/Adrijan-Petek/joybit/main/public/joybit-promo.png)
 
-### 🎯 What is Joybit?
+## Start Here
 
-Joybit combines blockchain technology with engaging gameplay to create a secure, rewarding gaming experience. Players can:
+- **New player** → [Games](Games) (how each game works, fees, rewards)
+- **Developer** → [Development](Development) (local setup, env, tests, scripts)
+- **Operator / admin** → [Deployment](Deployment) and [Security](Security)
+- **NFT achievements** → [Achievements](Achievements)
+- **Token and rewards** → [Tokenomics](Tokenomics)
 
-- **🎮 Play Three Unique Games**: Match-3 puzzles, strategic card games, and daily reward systems
-- **💎 Earn JOYB Tokens**: All games reward players with cryptocurrency
-- **🏆 Unlock Achievements**: Earn NFTs and track your gaming progress
-- **🎨 Customize Experience**: Choose from 18+ professional themes
-- **🔊 Control Audio**: Separate volume controls for music and sound effects
-- **🛡️ Stay Secure**: Advanced security monitoring and threat detection
+## Platform Components (High Level)
 
-### 🚀 Quick Start
+- **Web app**: Next.js + TypeScript (App Router)
+- **Contracts**: Solidity (Hardhat) on Base
+- **Treasury model**: games collect ETH fees and credit player rewards into the `Treasury` contract as **claimable balances**
+- **Database**: Turso (SQLite) for off-chain app data (admin, analytics, etc.)
 
-1. **Visit the Platform**: Go to [joybit.vercel.app](https://joybit.vercel.app)
-2. **Connect Wallet**: Use MetaMask or any Web3-compatible wallet
-3. **Get Test ETH**: Use the [Base Sepolia Faucet](https://www.coinbase.com/faucets/base-ethereum-goerli-faucet)
-4. **Start Playing**: Choose your game and begin earning JOYB tokens!
+## Repository Documentation
 
-### 📊 Platform Statistics
+- Product + engineering docs live in `docs/`
+- Wiki pages live in `docs/wiki/` and are auto-published to the GitHub Wiki via `.github/workflows/wiki-publish.yml`
 
-- **Total Games**: 3 unique gaming experiences
-- **Token Economy**: JOYB token with 1B total supply
-- **Themes**: 18+ professional UI themes
-- **Blockchain**: Base Sepolia testnet (84532)
-- **Security**: Enterprise-grade threat detection
+## Support
 
-### 🏗️ Architecture Overview
-
-```
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   Frontend      │    │   Smart         │    │   Database      │
-│   (Next.js)     │◄──►│   Contracts     │◄──►│   (Turso)       │
-│                 │    │   (Solidity)    │    │                 │
-└─────────────────┘    └─────────────────┘    └─────────────────┘
-         │                       │                       │
-         ▼                       ▼                       ▼
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   Security      │    │   Token         │    │   Analytics     │
-│   Proxy         │    │   Economy       │    │   & Stats       │
-│   (Edge)        │    │   (JOYB)        │    │                 │
-└─────────────────┘    └─────────────────┘    └─────────────────┘
-```
-
-### 📚 Documentation Sections
-
-- **[Getting Started](Getting-Started.md)**: Complete setup guide
-- **[Games](Games/)**: Detailed game mechanics and strategies
-- **[Security](Security/)**: Security features and admin controls
-- **[Technical](Technical/)**: API docs and architecture details
-- **[Deployment](Deployment.md)**: Production deployment guide
-- **[Contributing](Contributing.md)**: How to contribute to the project
-
-### 🤝 Community & Support
-
-- **🐛 Issues**: [GitHub Issues](https://github.com/Adrijan-Petek/joybit/issues)
-- **💬 Discussions**: [GitHub Discussions](https://github.com/Adrijan-Petek/joybit/discussions)
-- **📧 Contact**: adrijan@joybit.game
-
-### 📈 Roadmap
-
-- [x] Core gaming platform with 3 games
-- [x] JOYB token economy implementation
-- [x] Achievement and NFT system
-- [x] Advanced theming system
-- [x] Security monitoring and threat detection
-- [ ] Mobile app development
-- [ ] Additional game modes
-- [ ] Cross-chain expansion
-- [ ] Tournament system
-
----
-
-*Built with ❤️ on Base • Powered by JOYB • Made for Gamers*</content>
-<parameter name="filePath">/home/mobb/Downloads/Joybit/wiki/Home.md
+- Issues: `https://github.com/Adrijan-Petek/joybit/issues`
+- Discussions: `https://github.com/Adrijan-Petek/joybit/discussions`
