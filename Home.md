@@ -1,30 +1,93 @@
-# Joybit Wiki
+# Joybit
 
-Joybit is a decentralized gaming platform on Base. This wiki is the canonical, “operator-ready” reference for how the app works, how the contracts are configured, and how to develop and deploy the stack.
+<p align="center">
+	<img src="public/branding/logo.png" alt="Joybit logo" width="160" />
+</p>
 
-![Joybit Promo](https://raw.githubusercontent.com/Adrijan-Petek/joybit/main/public/joybit-promo.png)
+Joybit is a production-focused Match-3 mini app. The current scope is intentionally lean: one polished game loop, wallet-aware rewards, and clear player progression.
 
-## Start Here
+## Product Scope
 
-- **New player** → [Games](Games) (how each game works, fees, rewards)
-- **Developer** → [Development](Development) (local setup, env, tests, scripts)
-- **Operator / admin** → [Deployment](Deployment) and [Security](Security)
-- **NFT achievements** → [Achievements](Achievements)
-- **Token and rewards** → [Tokenomics](Tokenomics)
+- Match-3 gameplay (`/game`)
+- Leaderboard and ranking (`/leaderboard`)
+- Player profile, stats, and claimable rewards (`/profile`)
+- Wallet integration for mini-app compatible environments
 
-## Platform Components (High Level)
+## Architecture
 
-- **Web app**: Next.js + TypeScript (App Router)
-- **Contracts**: Solidity (Hardhat) on Base
-- **Treasury model**: games collect ETH fees and credit player rewards into the `Treasury` contract as **claimable balances**
-- **Database**: Turso (SQLite) for off-chain app data (admin, analytics, etc.)
+### Frontend
 
-## Repository Documentation
+- Next.js App Router
+- React + TypeScript
+- Tailwind CSS
+- Wagmi + RainbowKit
 
-- Product + engineering docs live in `docs/`
-- Wiki pages live in `docs/wiki/` and are auto-published to the GitHub Wiki via `.github/workflows/wiki-publish.yml`
+### Smart Contracts
 
-## Support
+- `contracts/Match3Game.sol`
+- `contracts/Treasury.sol`
+- `contracts/MockERC20.sol`
 
-- Issues: `https://github.com/Adrijan-Petek/joybit/issues`
-- Discussions: `https://github.com/Adrijan-Petek/joybit/discussions`
+### Data Layer
+
+- Turso (LibSQL) for leaderboard and player stat persistence
+- API routes under `app/api/*`
+
+## Routes
+
+- `/` Home and primary navigation
+- `/game` Match-3 gameplay
+- `/leaderboard` Ranked scores
+- `/profile` Wallet, stats, and rewards
+
+## Environment Configuration
+
+Copy `.env.example` to `.env.local` and configure the required values.
+
+### Required
+
+- `NEXT_PUBLIC_JOYBIT_TOKEN_ADDRESS`
+- `NEXT_PUBLIC_TREASURY_ADDRESS`
+- `NEXT_PUBLIC_MATCH3_GAME_ADDRESS`
+- `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID`
+- `TURSO_DATABASE_URL`
+- `TURSO_AUTH_TOKEN`
+
+### Optional
+
+- `NEXT_PUBLIC_BASE_RPC_URL`
+- `NEXT_PUBLIC_ALCHEMY_API_KEY`
+- `NEXT_PUBLIC_ONCHAINKIT_API_KEY`
+
+### Deployment Scripts
+
+- `PRIVATE_KEY`
+- `BASESCAN_API_KEY`
+
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+## Production Build
+
+```bash
+npm run build
+```
+
+## Contract Workflow
+
+```bash
+npm run hardhat:compile
+npm run hardhat:deploy
+```
+
+Optional ABI generation:
+
+```bash
+npm run generate-abis
+```
